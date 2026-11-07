@@ -6,6 +6,7 @@
 #include <ArduinoJson.h>
 #include "Button2.h"
 #include "utilities.h"
+#include <QRCode.h>
 
 // ✅ LOGOS
 #include "logos/brighton.h"
@@ -31,8 +32,8 @@
 #include "logos/wolves.h"
 
 // ===== WIFI =====
-#define WIFI_SSID "Fios-47M4N"
-#define WIFI_PASSWORD "gear707cans8412cry"
+#define WIFI_SSID "fake network"
+#define WIFI_PASSWORD "fake password"
 
 // ===== API =====
 #define API_KEY "2e971963e13c442aa7a60299097be591"
@@ -46,6 +47,7 @@ uint8_t *framebuffer;
 
 Button2 btnMatch(BUTTON_1);
 Button2 btnTable(BUTTON_2);
+Button2 btnWifi(BUTTON_3);
 
   // ===== API CACHE =====
 
@@ -594,6 +596,8 @@ void drawTableScreen() {
     epd_draw_grayscale_image(epd_full_screen(), framebuffer);
     epd_poweroff_all();
 }
+
+
 
 void showMatch(Button2 &b)
 {
